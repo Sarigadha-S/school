@@ -4,6 +4,7 @@ set -euo pipefail
 APP_DIR="${APP_DIR:-/home/ubuntu/school}"
 WEB_ROOT="${WEB_ROOT:-/var/www/school}"
 VITE_API_URL="${VITE_API_URL:-http://13.49.221.43/api}"
+VENV_PY="$APP_DIR/Backend/venv/bin/python"
 
 export PATH="/snap/bin:/usr/local/bin:$PATH"
 
@@ -12,9 +13,7 @@ git fetch origin
 git reset --hard origin/main
 
 cd "$APP_DIR/Backend"
-# shellcheck disable=SC1091
-source venv/bin/activate
-pip install -r requirements.txt
+"$VENV_PY" -m pip install -r requirements.txt
 sudo systemctl restart school-backend
 sudo systemctl is-active --quiet school-backend
 
